@@ -3,7 +3,7 @@ package main
 import (
 	"flag"
 	"fmt"
-	"io/ioutil"
+	"io"
 	"os"
 	"runtime/pprof"
 	"strings"
@@ -84,12 +84,12 @@ func main() {
 	args := flag.Args()
 	switch len(args) {
 	case 0:
-		if input, err = ioutil.ReadAll(os.Stdin); err != nil {
+		if input, err = io.ReadAll(os.Stdin); err != nil {
 			fmt.Fprintln(os.Stderr, "Error reading from Stdin:", err)
 			os.Exit(-1)
 		}
 	case 1, 2:
-		if input, err = ioutil.ReadFile(args[0]); err != nil {
+		if input, err = os.ReadFile(args[0]); err != nil {
 			fmt.Fprintln(os.Stderr, "Error reading from", args[0], ":", err)
 			os.Exit(-1)
 		}

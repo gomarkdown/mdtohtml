@@ -2,7 +2,7 @@
 
 If you have Go installed, install with:
 
-    go get -u github.com/gomarkdown/mdtohtml
+    go install github.com/gomarkdown/mdtohtml@latest
 
 To run:
 
